@@ -1,5 +1,39 @@
 # @zag-js/color-picker
 
+## 2.0.0-next.10
+
+### Patch Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`8302a53`](https://github.com/chakra-ui/zag/commit/8302a53910d97cb51363d922e1b42fc5af2482cb) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix the hue slider sticking on dark colors when the
+  parent stores the value as hex.
+
+  - Fix the hue slider, channel inputs, `getChannelValue` and `getChannelValueText` disagreeing on the hue of grays and
+    dark colors.
+
+  - Fix `setChannelValue` and channel inputs losing the hue of a gray, and throwing for channels the format doesn't
+    store.
+
+  - Fix sliders with an `hsla` or `hsba` `format` losing the hue of grays and dark colors.
+
+  - Fix `onValueChange` not being called when the hue of a gray or black changes in an `rgba` or `oklab` picker. Editing
+    a hue there now gives an `hsba` or `oklch` color, which can hold it.
+
+- Updated dependencies [[`b4f2628`](https://github.com/chakra-ui/zag/commit/b4f2628a8b0f27c6913689d97dd7afb859f9cf63),
+  [`29128ed`](https://github.com/chakra-ui/zag/commit/29128ed863d66e5530634ea8ce0c6eea8bb14600),
+  [`34349f9`](https://github.com/chakra-ui/zag/commit/34349f96b35d4f118b85ab13a0fe815c55e6e5e3),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`b6fd1a6`](https://github.com/chakra-ui/zag/commit/b6fd1a6a85d4d18dc03dbc889dd5ff72e6ea84b2),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`1b22fef`](https://github.com/chakra-ui/zag/commit/1b22fefff970dbdf166a2ff96fa3167b13d22712),
+  [`05cde7b`](https://github.com/chakra-ui/zag/commit/05cde7bd702e223c96d1ee5e91297eec5a92c156)]:
+  - @zag-js/dom-query@2.0.0-next.10
+  - @zag-js/utils@2.0.0-next.10
+  - @zag-js/core@2.0.0-next.10
+  - @zag-js/popper@2.0.0-next.10
+  - @zag-js/types@2.0.0-next.10
+
 ## 2.0.0-next.9
 
 ### Patch Changes

@@ -1,5 +1,30 @@
 # @zag-js/testing
 
+## 2.0.0-next.10
+
+### Patch Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`4f69071`](https://github.com/chakra-ui/zag/commit/4f690711e00c27e2c252cf63a7dbbdfca8b287df) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add `focusViewport()`, `hoverViewport()`,
+  `wheelViewport()`, `focusNextTrigger()`, `focusPreviousTrigger()`, `waitForScrollSettle()`,
+  `seeNextTriggerIsFocused()` and `seePreviousTriggerIsFocused()` to `CarouselModel`.
+  - Add `release: false` to `CarouselModel`'s `dragViewport()`, to check a drag mid-gesture before `releasePointer()`.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`2287eee`](https://github.com/chakra-ui/zag/commit/2287eeeb47491aef6167b48389fe0dcafcff312a) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - **Breaking:** Remove `CascadeSelectModel`, since
+  `@zag-js/cascade-select` is removed.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`993ed4d`](https://github.com/chakra-ui/zag/commit/993ed4df456a06fd9262feb18226db598f76e2ce) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add `setComposition()` and `commitComposition()` to
+  every model, to test typing with an input method (IME).
+- Updated dependencies [[`913a08b`](https://github.com/chakra-ui/zag/commit/913a08b66833e4b84c5b90c2eef9dd0fefab7518)]:
+  - @zag-js/vanilla@2.0.0-next.10
+  - @zag-js/core@2.0.0-next.10
+  - @zag-js/types@2.0.0-next.10
+
 ## 2.0.0-next.9
 
 ### Patch Changes
