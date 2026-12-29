@@ -6,10 +6,17 @@ const isValidYear = (year: string | null | undefined): year is string => year !=
 const isValidMonth = (month: string | null | undefined): month is string => month != null && parseFloat(month) <= 12
 const isValidDay = (day: string | null | undefined): day is string => day != null && parseFloat(day) <= 31
 
-export function parseDateString(date: string, locale: string, timeZone: string): DateValue | undefined {
-  const regex = createRegex(locale, timeZone)
+// Whether one of the first three parts is a word: 5 March 2024. A letter alone is a unit: 2024년 3월 5일
+const hasMonthName = (date: string) =>
+  !!date
+    .match(/\d+|[\p{L}\p{M}]{2,}/gu)
+    ?.slice(0, 3)
+    .some((part) => !/\d/.test(part))
 
-  let { year, month, day } = extract(regex, date) ?? {}
+export function parseDateString(date: string, locale: string, timeZone: string): DateValue | undefined {
+  const text = date.trim()
+
+  let { year, month, day } = (hasMonthName(text) ? null : extract(createRegex(locale, timeZone), text)) ?? {}
 
   const hasMatch = year != null || month != null || day != null
 
@@ -39,7 +46,8 @@ export function parseDateString(date: string, locale: string, timeZone: string):
 function createRegex(locale: string, timeZone: string) {
   const formatter = new DateFormatter(locale, { day: "numeric", month: "numeric", year: "numeric", timeZone })
   const parts = formatter.formatToParts(new Date(2000, 11, 25))
-  return parts.map(({ type, value }) => (type === "literal" ? `${value}?` : `((?!=<${type}>)\\d+)?`)).join("")
+  // Any separator is read, a locale can have more than one: it-CH writes 5/3/2024, but 05.03.2024
+  return parts.map(({ type }) => (type === "literal" ? "\\D*" : `((?!=<${type}>)\\d+)?`)).join("")
 }
 
 interface DateParts {
